@@ -15,6 +15,10 @@ import {
   getCachedStaticAssetImage,
   getFilteredPhotoCanvas,
 } from "../zine/photoAssets";
+import {
+  drawFullscreenPatternToContext,
+  isFullscreenPatternSticker,
+} from "../zine/fullscreenPattern";
 
 export function drawBackgroundToContext(
   ctx: CanvasRenderingContext2D,
@@ -212,6 +216,18 @@ async function drawPhotoSlotLayer(
 }
 
 async function drawStickerLayer(ctx: CanvasRenderingContext2D, layer: StickerLayer) {
+  if (isFullscreenPatternSticker(layer.stickerId)) {
+    ctx.save();
+    ctx.globalAlpha = layer.opacity ?? 1;
+    const cx = layer.x + layer.width / 2;
+    const cy = layer.y + layer.height / 2;
+    ctx.translate(cx, cy);
+    ctx.rotate(((layer.rotation ?? 0) * Math.PI) / 180);
+    ctx.translate(-layer.width / 2, -layer.height / 2);
+    drawFullscreenPatternToContext(ctx, layer.stickerId, layer.width, layer.height);
+    ctx.restore();
+    return;
+  }
   try {
     const img = await getCachedStaticAssetImage(layer.assetUrl);
     ctx.save();

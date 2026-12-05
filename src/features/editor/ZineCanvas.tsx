@@ -28,6 +28,10 @@ import {
   getCachedStaticAssetImage,
   getFilteredPhotoCanvas,
 } from "../zine/photoAssets";
+import {
+  drawFullscreenPatternToContext,
+  isFullscreenPatternSticker,
+} from "../zine/fullscreenPattern";
 
 interface ZineCanvasProps {
   page: ZinePage;
@@ -55,6 +59,61 @@ const BackgroundCanvasNode: React.FC<{
   }, [bg.type, bg.color, bg.patternId, width, height]);
 
   return <KonvaImage image={canvas} x={0} y={0} width={width} height={height} listening={false} />;
+};
+
+const FullscreenPatternNode: React.FC<{
+  stickerId: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rotation: number;
+  opacity: number;
+  onClick: () => void;
+  onDragEnd: (e: Konva.KonvaEventObject<DragEvent>) => void;
+  onTransformEnd: (e: Konva.KonvaEventObject<Event>) => void;
+  nodeRef: (node: Konva.Image | null) => void;
+}> = ({
+  stickerId,
+  x,
+  y,
+  width,
+  height,
+  rotation,
+  opacity,
+  onClick,
+  onDragEnd,
+  onTransformEnd,
+  nodeRef,
+}) => {
+  const canvas = useMemo(() => {
+    const c = document.createElement("canvas");
+    c.width = Math.max(1, Math.round(width));
+    c.height = Math.max(1, Math.round(height));
+    const ctx = c.getContext("2d")!;
+    drawFullscreenPatternToContext(ctx, stickerId, c.width, c.height);
+    return c;
+  }, [stickerId, width, height]);
+
+  return (
+    <KonvaImage
+      ref={nodeRef}
+      image={canvas}
+      x={x + width / 2}
+      y={y + height / 2}
+      offsetX={width / 2}
+      offsetY={height / 2}
+      width={width}
+      height={height}
+      rotation={rotation}
+      opacity={opacity}
+      draggable
+      onClick={onClick}
+      onTap={onClick}
+      onDragEnd={onDragEnd}
+      onTransformEnd={onTransformEnd}
+    />
+  );
 };
 
 const StaticUrlImageNode: React.FC<{
@@ -360,7 +419,8 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
   };
 
   const keepRatio =
-    selectedLayer?.type === "sticker" ||
+    (selectedLayer?.type === "sticker" &&
+      !isFullscreenPatternSticker(selectedLayer.stickerId)) ||
     (selectedLayer?.type === "decor" && selectedLayer.shape === "svg");
 
   return (
@@ -527,53 +587,54 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
 
             if (layer.type === "sticker") {
               const stk = layer as StickerLayer;
-              return (
-                <StaticUrlImageNode
-                  key={stk.id}
-                  url={stk.assetUrl}
-                  x={stk.x}
-                  y={stk.y}
-                  width={stk.width}
-                  height={stk.height}
-                  rotation={stk.rotation}
-                  opacity={stk.opacity}
-                  nodeRef={(n) => {
-                    if (n) nodeMapRef.current.set(stk.id, n);
-                    else nodeMapRef.current.delete(stk.id);
-                  }}
-                  onClick={() => onSelectLayer(stk.id)}
-                  onDragEnd={(e) => {
-                    onUpdateLayer(
-                      stk.id,
-                      {
-                        x: Math.round(e.target.x() - stk.width / 2),
-                        y: Math.round(e.target.y() - stk.height / 2),
-                      },
-                      true
-                    );
-                  }}
-                  onTransformEnd={(e) => {
-                    const n = e.target;
-                    const sx = n.scaleX();
-                    const sy = n.scaleY();
-                    n.scaleX(1);
-                    n.scaleY(1);
-                    const nw = Math.max(24, Math.round(stk.width * sx));
-                    const nh = Math.max(24, Math.round(stk.height * sy));
-                    onUpdateLayer(
-                      stk.id,
-                      {
-                        width: nw,
-                        height: nh,
-                        x: Math.round(n.x() - nw / 2),
-                        y: Math.round(n.y() - nh / 2),
-                        rotation: Math.round(n.rotation() * 10) / 10,
-                      },
-                      true
-                    );
-                  }}
-                />
-              );
+              const isFullscreen = isFullscreenPatternSticker(stk.stickerId);
+              const commonProps = {
+                x: stk.x,
+                y: stk.y,
+                width: stk.width,
+                height: stk.height,
+                rotation: stk.rotation,
+                opacity: stk.opacity,
+                nodeRef: (n: Konva.Image | null) => {
+                  if (n) nodeMapRef.current.set(stk.id, n);
+                  else nodeMapRef.current.delete(stk.id);
+                },
+                onClick: () => onSelectLayer(stk.id),
+                onDragEnd: (e: Konva.KonvaEventObject<DragEvent>) => {
+                  onUpdateLayer(
+                    stk.id,
+                    {
+                      x: Math.round(e.target.x() - stk.width / 2),
+                      y: Math.round(e.target.y() - stk.height / 2),
+                    },
+                    true
+                  );
+                },
+                onTransformEnd: (e: Konva.KonvaEventObject<Event>) => {
+                  const n = e.target;
+                  const sx = n.scaleX();
+                  const sy = n.scaleY();
+                  n.scaleX(1);
+                  n.scaleY(1);
+                  const nw = Math.max(24, Math.round(stk.width * sx));
+                  const nh = Math.max(24, Math.round(stk.height * sy));
+                  onUpdateLayer(
+                    stk.id,
+                    {
+                      width: nw,
+                      height: nh,
+                      x: Math.round(n.x() - nw / 2),
+                      y: Math.round(n.y() - nh / 2),
+                      rotation: Math.round(n.rotation() * 10) / 10,
+                    },
+                    true
+                  );
+                },
+              };
+              if (isFullscreen) {
+                return <FullscreenPatternNode key={stk.id} stickerId={stk.stickerId} {...commonProps} />;
+              }
+              return <StaticUrlImageNode key={stk.id} url={stk.assetUrl} {...commonProps} />;
             }
 
             if (layer.type === "text") {

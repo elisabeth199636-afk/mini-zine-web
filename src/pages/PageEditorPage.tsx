@@ -421,10 +421,11 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
 
   const handleAddSticker = (meta: StickerMeta) => {
     const maxZ = activePage.layers.reduce((m, l) => Math.max(m, l.zIndex), 20);
+    const isFullscreenDeco = meta.category === "deco";
     const targetMax = Math.min(spec.logicalWidth, spec.logicalHeight) * 0.24;
     const scale = targetMax / Math.max(meta.width, meta.height);
-    const w = Math.max(48, Math.round(meta.width * scale));
-    const h = Math.max(48, Math.round(meta.height * scale));
+    const w = isFullscreenDeco ? spec.logicalWidth : Math.max(48, Math.round(meta.width * scale));
+    const h = isFullscreenDeco ? spec.logicalHeight : Math.max(48, Math.round(meta.height * scale));
     const newId = generateId("lyr");
     const newSticker: StickerLayer = {
       id: newId,
@@ -433,12 +434,12 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
       stickerId: meta.id,
       assetUrl: meta.file,
       format: meta.format,
-      x: Math.round((spec.logicalWidth - w) / 2),
-      y: Math.round((spec.logicalHeight - h) / 2),
+      x: isFullscreenDeco ? 0 : Math.round((spec.logicalWidth - w) / 2),
+      y: isFullscreenDeco ? 0 : Math.round((spec.logicalHeight - h) / 2),
       width: w,
       height: h,
       rotation: 0,
-      opacity: 1,
+      opacity: isFullscreenDeco ? 0.92 : 1,
       zIndex: maxZ + 1,
     };
     applyPageChange((cur) => ({

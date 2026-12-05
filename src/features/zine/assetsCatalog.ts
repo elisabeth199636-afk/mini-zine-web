@@ -540,8 +540,8 @@ export const BACKGROUND_PRESETS: BackgroundPreset[] = [
 ];
 
 export const FONT_OPTIONS: { id: string; label: string; family: string }[] = [
-  { id: "sans", label: "黑体无衬线", family: "'PingFang SC', 'Helvetica Neue', Arial, sans-serif" },
-  { id: "heavy", label: "粗黑标题", family: "'Arial Black', 'PingFang SC', sans-serif" },
+  { id: "puhuiti", label: "阿里普惠体 / 无衬线", family: "'Alibaba PuHuiTi 3.0', 'AlibabaPuHuiTi', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif" },
+  { id: "shuhei", label: "阿里妈妈数黑 / 粗黑标题", family: "'Alimama ShuHeiTi', 'Arial Black', 'PingFang SC', sans-serif" },
   { id: "serif", label: "杂志衬线", family: "Georgia, 'Songti SC', 'Times New Roman', serif" },
   { id: "mono", label: "打字机等宽", family: "'SF Mono', 'Courier New', monospace" },
 ];
