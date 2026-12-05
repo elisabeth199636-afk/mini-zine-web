@@ -24,5 +24,5 @@ npm run build
 - `src/features/zine/`：模板实例化、素材清单、照片读取与缓存管理
 - `src/features/export/`：统一 Canvas 高清重渲染与单页/多页 ZIP 导出
 - `src/storage/`：IndexedDB 本地工程与原图 Blob 持久化
-- `public/assets/`：真实提取的贴纸（31 个）、CC0 LUT 滤镜（6 款）及三种画幅模板 JSON 配置
+- `public/assets/`：真实提取的贴纸（37 个）、CC0 LUT 滤镜（6 款）及三种画幅模板 JSON 配置
 - `docs/references/`：用户提供的 3 张宠物 Zine 成品样板参考
