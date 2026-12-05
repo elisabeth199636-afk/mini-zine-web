@@ -133,8 +133,8 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
   const recomputeFitZoom = useCallback(() => {
     const el = canvasHostRef.current;
     if (!el) return;
-    const padW = 56;
-    const padH = 56;
+    const padW = 120;
+    const padH = 120;
     const availW = Math.max(240, el.clientWidth - padW);
     const availH = Math.max(240, el.clientHeight - padH);
     const fit = Math.min(availW / spec.logicalWidth, availH / spec.logicalHeight, 1.0);
@@ -1440,10 +1440,27 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
                   ))}
                 </div>
 
-                {/* Rotation & Opacity */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
-                  <label style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 11, color: "var(--text-muted)" }}>
-                    <span>旋转 (°)</span>
+                {/* Rotation (slider + quick buttons) & Opacity */}
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 8,
+                    padding: 10,
+                    borderRadius: "var(--radius-sm)",
+                    background: "var(--bg-elevated)",
+                  }}
+                >
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
+                      fontSize: 11,
+                      color: "var(--text-muted)",
+                    }}
+                  >
+                    <span>旋转角度 ({Math.round(selectedLayer.rotation)}°)</span>
                     <input
                       className="input"
                       type="number"
@@ -1453,27 +1470,64 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
                           rotation: Number(e.target.value) || 0,
                         })
                       }
-                      style={{ height: 28 }}
+                      style={{ width: 64, height: 24, fontSize: 11, padding: "0 6px" }}
                     />
-                  </label>
-                  <label style={{ display: "flex", flexDirection: "column", gap: 3, fontSize: 11, color: "var(--text-muted)" }}>
-                    <span>透明度 ({Math.round(selectedLayer.opacity * 100)}%)</span>
-                    <input
-                      type="range"
-                      min={0.05}
-                      max={1}
-                      step={0.05}
-                      value={selectedLayer.opacity}
-                      onChange={(e) =>
-                        handleUpdateLayer(
-                          selectedLayer.id,
-                          { opacity: Number(e.target.value) },
-                          false
-                        )
-                      }
-                    />
-                  </label>
+                  </div>
+                  <input
+                    type="range"
+                    min={-180}
+                    max={180}
+                    step={1}
+                    value={Math.max(-180, Math.min(180, Math.round(selectedLayer.rotation)))}
+                    onChange={(e) =>
+                      handleUpdateLayer(
+                        selectedLayer.id,
+                        { rotation: Number(e.target.value) },
+                        false
+                      )
+                    }
+                    style={{ width: "100%" }}
+                  />
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 4 }}>
+                    {[
+                      { label: "-15°", next: selectedLayer.rotation - 15 },
+                      { label: "归正 0°", next: 0 },
+                      { label: "+15°", next: selectedLayer.rotation + 15 },
+                      { label: "+90°", next: selectedLayer.rotation + 90 },
+                    ].map((btn) => (
+                      <button
+                        key={btn.label}
+                        type="button"
+                        className="btn btn-sm"
+                        style={{ height: 24, padding: 0, fontSize: 11 }}
+                        onClick={() => {
+                          const normalized = ((((btn.next + 180) % 360) + 360) % 360) - 180;
+                          handleUpdateLayer(selectedLayer.id, { rotation: Math.round(normalized) });
+                        }}
+                      >
+                        {btn.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
+
+                <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 11, color: "var(--text-muted)" }}>
+                  <span>透明度 ({Math.round(selectedLayer.opacity * 100)}%)</span>
+                  <input
+                    type="range"
+                    min={0.05}
+                    max={1}
+                    step={0.05}
+                    value={selectedLayer.opacity}
+                    onChange={(e) =>
+                      handleUpdateLayer(
+                        selectedLayer.id,
+                        { opacity: Number(e.target.value) },
+                        false
+                      )
+                    }
+                  />
+                </label>
 
                 {/* PhotoSlot specific crop/replace */}
                 {selectedLayer.type === "photoSlot" && (

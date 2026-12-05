@@ -423,22 +423,40 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
       !isFullscreenPatternSticker(selectedLayer.stickerId)) ||
     (selectedLayer?.type === "decor" && selectedLayer.shape === "svg");
 
+  const STAGE_PAD = 42;
+  const artW = spec.logicalWidth * zoom;
+  const artH = spec.logicalHeight * zoom;
+
   return (
     <div
       ref={stageContainerRef}
       style={{
         position: "relative",
-        width: spec.logicalWidth * zoom,
-        height: spec.logicalHeight * zoom,
-        boxShadow: "0 20px 60px rgba(0, 0, 0, 0.65)",
-        borderRadius: 2,
-        overflow: "hidden",
-        background: "#fff",
+        width: artW + STAGE_PAD * 2,
+        height: artH + STAGE_PAD * 2,
+        flexShrink: 0,
       }}
     >
+      {/* Visual shadow behind the Zine artboard */}
+      <div
+        style={{
+          position: "absolute",
+          left: STAGE_PAD,
+          top: STAGE_PAD,
+          width: artW,
+          height: artH,
+          boxShadow: "0 20px 60px rgba(0, 0, 0, 0.65)",
+          borderRadius: 2,
+          pointerEvents: "none",
+          background: "#fff",
+        }}
+      />
+
       <Stage
-        width={spec.logicalWidth * zoom}
-        height={spec.logicalHeight * zoom}
+        width={artW + STAGE_PAD * 2}
+        height={artH + STAGE_PAD * 2}
+        x={STAGE_PAD}
+        y={STAGE_PAD}
         scaleX={zoom}
         scaleY={zoom}
         onMouseDown={(e) => {
@@ -449,7 +467,13 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
         }}
       >
         {/* Background Layer (locked bottom) */}
-        <KonvaLayer listening={false}>
+        <KonvaLayer
+          listening={false}
+          clipX={0}
+          clipY={0}
+          clipWidth={spec.logicalWidth}
+          clipHeight={spec.logicalHeight}
+        >
           <BackgroundCanvasNode
             bg={page.background}
             width={spec.logicalWidth}
@@ -458,7 +482,12 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
         </KonvaLayer>
 
         {/* Editable Objects Layer */}
-        <KonvaLayer>
+        <KonvaLayer
+          clipX={0}
+          clipY={0}
+          clipWidth={spec.logicalWidth}
+          clipHeight={spec.logicalHeight}
+        >
           {sortedLayers.map((layer) => {
             if (layer.type === "decor") {
               const dec = layer as DecorLayer;
@@ -714,18 +743,21 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
           })}
         </KonvaLayer>
 
-        {/* UI Transformer Overlay (never part of page data or export) */}
+        {/* UI Transformer Overlay (never clipped and never part of export) */}
         <KonvaLayer>
           <Transformer
             ref={trRef}
             keepRatio={Boolean(keepRatio)}
             rotateEnabled
+            rotateAnchorOffset={26}
+            rotationSnaps={[0, 45, 90, 135, 180, -45, -90, -135]}
+            rotationSnapTolerance={4}
             borderStroke="#279EFF"
             borderStrokeWidth={1.5}
             anchorStroke="#279EFF"
             anchorFill="#FFFFFF"
-            anchorSize={8}
-            anchorCornerRadius={2}
+            anchorSize={10}
+            anchorCornerRadius={5}
             boundBoxFunc={(oldBox, newBox) => {
               if (newBox.width < 24 || newBox.height < 24) return oldBox;
               return newBox;
@@ -751,8 +783,8 @@ export const ZineCanvas: React.FC<ZineCanvasProps> = ({
           }}
           style={{
             position: "absolute",
-            left: editingTextLayer.x * zoom,
-            top: editingTextLayer.y * zoom,
+            left: STAGE_PAD + editingTextLayer.x * zoom,
+            top: STAGE_PAD + editingTextLayer.y * zoom,
             width: Math.max(120, editingTextLayer.width * zoom),
             height: Math.max(50, editingTextLayer.height * zoom),
             transform: `rotate(${editingTextLayer.rotation}deg)`,
