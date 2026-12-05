@@ -1,4 +1,5 @@
 import { FILTERS_CATALOG } from "../zine/assetsCatalog";
+import { resolvePublicAssetUrl } from "../zine/photoAssets";
 
 export interface ParsedLut {
   id: string;
@@ -84,7 +85,7 @@ export async function loadLut(filterId: string): Promise<ParsedLut | null> {
   const meta = FILTERS_CATALOG.find((f) => f.id === filterId);
   if (!meta?.file) return null;
 
-  const p = fetch(meta.file)
+  const p = fetch(resolvePublicAssetUrl(meta.file))
     .then((res) => {
       if (!res.ok) throw new Error(`加载 LUT 失败 (${res.status})`);
       return res.text();

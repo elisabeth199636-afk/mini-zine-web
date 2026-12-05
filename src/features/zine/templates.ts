@@ -9,7 +9,7 @@ import type {
   ZineLayer,
   ZinePage,
 } from "../../types/zine";
-import { generateId } from "./photoAssets";
+import { generateId, resolvePublicAssetUrl } from "./photoAssets";
 
 const TEMPLATE_URLS: Record<AspectRatio, string> = {
   "4:3": "/assets/templates/landscape_4x3.json",
@@ -25,7 +25,7 @@ export async function loadTemplateForAspect(
   const cached = templateCache.get(aspectRatio);
   if (cached) return cached;
 
-  const url = TEMPLATE_URLS[aspectRatio];
+  const url = resolvePublicAssetUrl(TEMPLATE_URLS[aspectRatio]);
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`加载模板配置失败 (${aspectRatio}): ${res.status}`);

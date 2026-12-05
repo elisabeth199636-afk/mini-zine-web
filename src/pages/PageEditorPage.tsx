@@ -46,7 +46,7 @@ import {
   STICKERS_CATALOG,
   STICKER_CATEGORIES,
 } from "../features/zine/assetsCatalog";
-import { generateId, isSupportedImageFile } from "../features/zine/photoAssets";
+import { generateId, isSupportedImageFile, resolvePublicAssetUrl } from "../features/zine/photoAssets";
 import { renderPageThumbnailDataUrl } from "../features/export/pageRenderer";
 import { savePageAndTouchZine } from "../storage/db";
 import { ZineCanvas } from "../features/editor/ZineCanvas";
@@ -885,7 +885,7 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
                         }}
                       >
                         <img
-                          src={stk.thumbnail}
+                          src={resolvePublicAssetUrl(stk.thumbnail)}
                           alt={stk.name}
                           loading="lazy"
                           style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}

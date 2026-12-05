@@ -41,13 +41,23 @@ export function loadImageFromBlob(blob: Blob): Promise<HTMLImageElement> {
   });
 }
 
+export function resolvePublicAssetUrl(url: string): string {
+  if (!url) return url;
+  if (/^(https?:|data:|blob:)/i.test(url)) return url;
+  const base = import.meta.env.BASE_URL || "/";
+  if (base !== "/" && url.startsWith(base)) return url;
+  const trimmed = url.startsWith("/") ? url.slice(1) : url;
+  return `${base.endsWith("/") ? base : `${base}/`}${trimmed}`;
+}
+
 export function loadImageFromUrl(url: string): Promise<HTMLImageElement> {
+  const resolved = resolvePublicAssetUrl(url);
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.crossOrigin = "anonymous";
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`素材加载失败: ${url}`));
-    img.src = url;
+    img.onerror = () => reject(new Error(`素材加载失败: ${resolved}`));
+    img.src = resolved;
   });
 }
 
