@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   createZineInDb,
+  deleteAssetFromDb,
   deleteZineFromDb,
   getZineAssets,
   getZinePages,
@@ -147,6 +148,68 @@ export const App: React.FC = () => {
     setView("overview");
     notify("success", `已创建「${zine.name}」`);
   };
+
+  const handleDeleteAssetFromZine = useCallback(
+    async (assetId: string) => {
+      if (!activeZine) return;
+      const now = Date.now();
+      const currentPages = zinePagesMap[activeZine.id] ?? [];
+      const changedPages: ZinePage[] = [];
+      const updatedPages = currentPages.map((p) => {
+        const hasAsset = p.layers.some(
+          (l) => l.type === "photoSlot" && l.assetId === assetId
+        );
+        if (!hasAsset) return p;
+        const nextPage: ZinePage = {
+          ...p,
+          updatedAt: now,
+          layers: p.layers.map((l) =>
+            l.type === "photoSlot" && l.assetId === assetId
+              ? {
+                  ...l,
+                  assetId: undefined,
+                  filterId: "original",
+                  photoTransform: undefined,
+                }
+              : l
+          ),
+        };
+        changedPages.push(nextPage);
+        return nextPage;
+      });
+
+      for (const cp of changedPages) {
+        try {
+          cp.thumbnailDataUrl = await renderPageThumbnailDataUrl(
+            cp,
+            activeZine.aspectRatio
+          );
+        } catch {
+          // Non-fatal
+        }
+      }
+
+      const updatedZine: Zine = {
+        ...activeZine,
+        photoPool: activeZine.photoPool.filter((p) => p.assetId !== assetId),
+        updatedAt: now,
+      };
+
+      await saveMultiplePagesAndZine(changedPages, updatedZine);
+      await deleteAssetFromDb(assetId);
+      clearPhotoMemoryCacheForZine([assetId]);
+
+      setActiveAssets((prev) => prev.filter((a) => a.id !== assetId));
+      setZinePagesMap((prev) => ({ ...prev, [activeZine.id]: updatedPages }));
+      setZines((prev) =>
+        prev
+          .map((z) => (z.id === updatedZine.id ? updatedZine : z))
+          .sort((a, b) => b.updatedAt - a.updatedAt)
+      );
+      notify("info", "已删除照片并释放本地存储");
+    },
+    [activeZine, zinePagesMap, notify]
+  );
 
   const handleApplyBackgroundToAllPages = useCallback(
     async (color: string) => {
@@ -520,6 +583,7 @@ export const App: React.FC = () => {
           onSwitchPage={(pid) => setActivePageId(pid)}
           onPageUpdated={handleEditorPageUpdated}
           onApplyBackgroundToAllPages={handleApplyBackgroundToAllPages}
+          onDeleteAsset={handleDeleteAssetFromZine}
           onImportFiles={handleImportFilesForActiveZine}
           onOpenCameraForSlot={(pageId, slotId) =>
             setCameraSession({

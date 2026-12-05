@@ -148,6 +148,13 @@ export async function saveAsset(asset: AssetRecord): Promise<void> {
   await txDone(tx);
 }
 
+export async function deleteAssetFromDb(assetId: string): Promise<void> {
+  const db = await openDb();
+  const tx = db.transaction(STORE_ASSETS, "readwrite");
+  tx.objectStore(STORE_ASSETS).delete(assetId);
+  await txDone(tx);
+}
+
 export async function getAsset(assetId: string): Promise<AssetRecord | undefined> {
   const db = await openDb();
   const tx = db.transaction(STORE_ASSETS, "readonly");

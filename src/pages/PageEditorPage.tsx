@@ -63,6 +63,7 @@ interface PageEditorPageProps {
   onSwitchPage: (pageId: string) => void;
   onPageUpdated: (page: ZinePage, zineUpdatedAt?: number) => void;
   onApplyBackgroundToAllPages?: (color: string) => Promise<void>;
+  onDeleteAsset?: (assetId: string) => Promise<void>;
   onImportFiles: (files: File[]) => Promise<AssetRecord[]>;
   onOpenCameraForSlot: (pageId: string, slotId?: string) => void;
   onOpenPreview: (pageIndex: number) => void;
@@ -79,6 +80,7 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
   onSwitchPage,
   onPageUpdated,
   onApplyBackgroundToAllPages,
+  onDeleteAsset,
   onImportFiles,
   onOpenCameraForSlot,
   onOpenPreview,
@@ -745,29 +747,83 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
                     暂无已导入照片。可点击上方拍照或导入，也可直接拖拽照片到中间画布。
                   </div>
                 ) : (
-                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6 }}>
-                    {zineAssets.map((ast) => (
-                      <button
-                        key={ast.id}
-                        type="button"
-                        onClick={() => assignAssetToSlot(ast.id, "original")}
-                        style={{
-                          aspectRatio: "1",
-                          padding: 0,
-                          borderRadius: 6,
-                          overflow: "hidden",
-                          border: "1px solid var(--border-subtle)",
-                          background: "var(--bg-input)",
-                        }}
-                        title="点击填入当前照片位"
-                      >
-                        <img
-                          src={ast.thumbnailDataUrl}
-                          alt="素材"
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                        />
-                      </button>
-                    ))}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: 6 }}>
+                    {zineAssets.map((ast) => {
+                      const inUse = pages.some((p) =>
+                        p.layers.some((l) => l.type === "photoSlot" && l.assetId === ast.id)
+                      );
+                      return (
+                        <div
+                          key={ast.id}
+                          style={{
+                            position: "relative",
+                            aspectRatio: "1",
+                            borderRadius: 6,
+                            overflow: "hidden",
+                            border: inUse
+                              ? "1.5px solid var(--accent)"
+                              : "1px solid var(--border-subtle)",
+                            background: "var(--bg-input)",
+                          }}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => assignAssetToSlot(ast.id, "original")}
+                            style={{
+                              width: "100%",
+                              height: "100%",
+                              padding: 0,
+                              border: "none",
+                              background: "transparent",
+                              display: "block",
+                            }}
+                            title="点击填入当前照片位"
+                          >
+                            <img
+                              src={ast.thumbnailDataUrl}
+                              alt="素材"
+                              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                            />
+                          </button>
+
+                          {onDeleteAsset && (
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                if (
+                                  inUse &&
+                                  !window.confirm(
+                                    "这张照片正在画册页面中使用，删除后对应照片位将清空，确定删除吗？"
+                                  )
+                                ) {
+                                  return;
+                                }
+                                onDeleteAsset(ast.id);
+                              }}
+                              style={{
+                                position: "absolute",
+                                top: 3,
+                                right: 3,
+                                width: 20,
+                                height: 20,
+                                borderRadius: "50%",
+                                background: "rgba(15, 23, 42, 0.82)",
+                                border: "1px solid rgba(255,255,255,0.22)",
+                                color: "#fca5a5",
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                padding: 0,
+                              }}
+                              title="删除此照片"
+                            >
+                              <Trash2 size={11} />
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 )}
               </div>
