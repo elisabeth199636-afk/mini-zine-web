@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "stickers": [
     {
       "id": "pixel_flower",
@@ -173,85 +173,85 @@
       "id": "label_heart_barcode",
       "name": "荧光米条码标签",
       "category": "label",
-      "file": "/assets/stickers/label_heart_barcode.svg",
-      "thumbnail": "/assets/stickers/label_heart_barcode.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_heart_barcode.png",
+      "thumbnail": "/assets/stickers/label_heart_barcode.png",
+      "format": "png",
       "width": 321,
       "height": 234,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "label_follow_green",
       "name": "森系混沌标签",
       "category": "label",
-      "file": "/assets/stickers/label_follow_green.svg",
-      "thumbnail": "/assets/stickers/label_follow_green.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_follow_green.png",
+      "thumbnail": "/assets/stickers/label_follow_green.png",
+      "format": "png",
       "width": 321,
       "height": 234,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "label_trip_cream",
       "name": "旅行记忆米签",
       "category": "label",
-      "file": "/assets/stickers/label_trip_cream.svg",
-      "thumbnail": "/assets/stickers/label_trip_cream.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_trip_cream.png",
+      "thumbnail": "/assets/stickers/label_trip_cream.png",
+      "format": "png",
       "width": 266,
       "height": 266,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "label_travel_orange",
       "name": "落日橙旅行签",
       "category": "label",
-      "file": "/assets/stickers/label_travel_orange.svg",
-      "thumbnail": "/assets/stickers/label_travel_orange.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_travel_orange.png",
+      "thumbnail": "/assets/stickers/label_travel_orange.png",
+      "format": "png",
       "width": 266,
       "height": 266,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "label_travel_blue",
       "name": "晴空蓝条码签",
       "category": "label",
-      "file": "/assets/stickers/label_travel_blue.svg",
-      "thumbnail": "/assets/stickers/label_travel_blue.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_travel_blue.png",
+      "thumbnail": "/assets/stickers/label_travel_blue.png",
+      "format": "png",
       "width": 266,
       "height": 266,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "label_weekly_vlog",
       "name": "WEEKLY VLOG 紫签",
       "category": "label",
-      "file": "/assets/stickers/label_weekly_vlog.svg",
-      "thumbnail": "/assets/stickers/label_weekly_vlog.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_weekly_vlog.png",
+      "thumbnail": "/assets/stickers/label_weekly_vlog.png",
+      "format": "png",
       "width": 302,
       "height": 147,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "label_solotrip_yellow",
       "name": "SOLOTRIP 亮黄签",
       "category": "label",
-      "file": "/assets/stickers/label_solotrip_yellow.svg",
-      "thumbnail": "/assets/stickers/label_solotrip_yellow.svg",
-      "format": "svg",
+      "file": "/assets/stickers/label_solotrip_yellow.png",
+      "thumbnail": "/assets/stickers/label_solotrip_yellow.png",
+      "format": "png",
       "width": 297,
       "height": 110,
-      "version": "1.0.0",
-      "license": "User-provided Illustrator asset (贴纸文件.ai)"
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     },
     {
       "id": "badge_01_cyan",
@@ -372,6 +372,78 @@
       "height": 551,
       "version": "1.0.0",
       "license": "User-provided Illustrator asset (贴纸文件.ai)"
+    },
+    {
+      "id": "pixel_star_pink",
+      "name": "像素珊瑚星",
+      "category": "pixel",
+      "file": "/assets/stickers/pixel_star_pink.png",
+      "thumbnail": "/assets/stickers/pixel_star_pink.png",
+      "format": "png",
+      "width": 267,
+      "height": 256,
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
+    },
+    {
+      "id": "pixel_heart_mint",
+      "name": "像素薄荷心",
+      "category": "pixel",
+      "file": "/assets/stickers/pixel_heart_mint.png",
+      "thumbnail": "/assets/stickers/pixel_heart_mint.png",
+      "format": "png",
+      "width": 264,
+      "height": 226,
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
+    },
+    {
+      "id": "pixel_smiley_yellow",
+      "name": "像素黄笑脸",
+      "category": "pixel",
+      "file": "/assets/stickers/pixel_smiley_yellow.png",
+      "thumbnail": "/assets/stickers/pixel_smiley_yellow.png",
+      "format": "png",
+      "width": 226,
+      "height": 228,
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
+    },
+    {
+      "id": "pixel_circle_cyan",
+      "name": "像素青圆环",
+      "category": "pixel",
+      "file": "/assets/stickers/pixel_circle_cyan.png",
+      "thumbnail": "/assets/stickers/pixel_circle_cyan.png",
+      "format": "png",
+      "width": 226,
+      "height": 228,
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
+    },
+    {
+      "id": "pixel_triangle_pink",
+      "name": "像素粉三角",
+      "category": "pixel",
+      "file": "/assets/stickers/pixel_triangle_pink.png",
+      "thumbnail": "/assets/stickers/pixel_triangle_pink.png",
+      "format": "png",
+      "width": 240,
+      "height": 238,
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
+    },
+    {
+      "id": "pixel_heart_outline",
+      "name": "像素描边心",
+      "category": "pixel",
+      "file": "/assets/stickers/pixel_heart_outline.png",
+      "thumbnail": "/assets/stickers/pixel_heart_outline.png",
+      "format": "png",
+      "width": 236,
+      "height": 234,
+      "version": "1.1.0",
+      "license": "User-provided exported PNG (贴纸图片)"
     }
   ]
 }
