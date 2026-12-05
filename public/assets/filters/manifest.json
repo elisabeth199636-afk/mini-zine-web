@@ -1,0 +1,60 @@
+{
+  "version": "1.0.0",
+  "license": "CC0 1.0 Universal",
+  "filters": [
+    {
+      "id": "stock_250d",
+      "name": "250D 胶片",
+      "description": "暖调通透的柯达 250D 电影胶片感",
+      "file": "/assets/filters/stock_250d.cube",
+      "gridSize": 33,
+      "inputColorSpace": "Rec.709",
+      "license": "CC0 1.0 Universal (DAEDAL Free LUT Packs)"
+    },
+    {
+      "id": "golden_light",
+      "name": "暖金日光",
+      "description": "柔和暖阳与自然肤色",
+      "file": "/assets/filters/golden_light.cube",
+      "gridSize": 33,
+      "inputColorSpace": "Rec.709",
+      "license": "CC0 1.0 Universal (DAEDAL Free LUT Packs)"
+    },
+    {
+      "id": "clean_bright",
+      "name": "清透日常",
+      "description": "干净明亮的日常通透质感",
+      "file": "/assets/filters/clean_bright.cube",
+      "gridSize": 33,
+      "inputColorSpace": "Rec.709",
+      "license": "CC0 1.0 Universal (DAEDAL Free LUT Packs)"
+    },
+    {
+      "id": "teal_orange",
+      "name": "青橙电影",
+      "description": "经典冷暖对比胶片风",
+      "file": "/assets/filters/teal_orange.cube",
+      "gridSize": 33,
+      "inputColorSpace": "Rec.709",
+      "license": "CC0 1.0 Universal (DAEDAL Free LUT Packs)"
+    },
+    {
+      "id": "nordic_cool",
+      "name": "北欧冷调",
+      "description": "低饱和清冷空气感",
+      "file": "/assets/filters/nordic_cool.cube",
+      "gridSize": 33,
+      "inputColorSpace": "Rec.709",
+      "license": "CC0 1.0 Universal (DAEDAL Free LUT Packs)"
+    },
+    {
+      "id": "mono_silver",
+      "name": "银盐黑白",
+      "description": "细腻银盐高反差黑白",
+      "file": "/assets/filters/mono_silver.cube",
+      "gridSize": 33,
+      "inputColorSpace": "Rec.709",
+      "license": "CC0 1.0 Universal (DAEDAL Free LUT Packs)"
+    }
+  ]
+}

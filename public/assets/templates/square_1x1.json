@@ -1,0 +1,242 @@
+{
+  "id": "tpl_square_1x1_v1",
+  "name": "1:1 正方形独立画册模板",
+  "aspectRatio": "1:1",
+  "version": "0.1.0-mvp",
+  "sourceNote": "MVP 默认方形版式（1200x1200，可由 MasterGo 导出规格直接替换）",
+  "logicalWidth": 1200,
+  "logicalHeight": 1200,
+  "pages": [
+    {
+      "role": "cover",
+      "label": "封面",
+      "background": { "type": "solid", "color": "#279EFF", "defaultColor": "#279EFF" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "封面主图", "slotIndex": 0,
+          "x": 44, "y": 44, "width": 1112, "height": 1112, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "placeholderLabel": "点击添加封面照片"
+        },
+        {
+          "type": "sticker", "name": "像素笑脸太阳", "stickerId": "pixel_sun_smile",
+          "assetUrl": "/assets/stickers/pixel_sun_smile.png", "format": "png",
+          "x": 100, "y": 100, "width": 160, "height": 160, "rotation": -8, "opacity": 1, "zIndex": 25
+        },
+        {
+          "type": "sticker", "name": "WEEKLY VLOG 紫签", "stickerId": "label_weekly_vlog",
+          "assetUrl": "/assets/stickers/label_weekly_vlog.svg", "format": "svg",
+          "x": 92, "y": 730, "width": 320, "height": 156, "rotation": 0, "opacity": 1, "zIndex": 30
+        },
+        {
+          "type": "sticker", "name": "feeling my heart 条码签", "stickerId": "label_heart_barcode",
+          "assetUrl": "/assets/stickers/label_heart_barcode.svg", "format": "svg",
+          "x": 92, "y": 904, "width": 300, "height": 218, "rotation": 0, "opacity": 1, "zIndex": 31
+        },
+        {
+          "type": "sticker", "name": "像素椰子树", "stickerId": "pixel_palm",
+          "assetUrl": "/assets/stickers/pixel_palm.png", "format": "png",
+          "x": 940, "y": 930, "width": 170, "height": 170, "rotation": 0, "opacity": 1, "zIndex": 32
+        }
+      ]
+    },
+    {
+      "role": "inner",
+      "label": "内页 01",
+      "background": { "type": "solid", "color": "#279EFF", "defaultColor": "#279EFF" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "左照片位", "slotIndex": 0,
+          "x": 80, "y": 96, "width": 500, "height": 540, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "placeholderLabel": "照片位 01"
+        },
+        {
+          "type": "photoSlot", "name": "右照片位", "slotIndex": 1,
+          "x": 620, "y": 96, "width": 500, "height": 540, "rotation": 0, "opacity": 1, "zIndex": 11,
+          "placeholderLabel": "照片位 02"
+        },
+        {
+          "type": "sticker", "name": "99 珊瑚粉圆章", "stickerId": "badge_99_coral",
+          "assetUrl": "/assets/stickers/badge_99_coral.svg", "format": "svg",
+          "x": 42, "y": 580, "width": 116, "height": 116, "rotation": -10, "opacity": 1, "zIndex": 25
+        },
+        {
+          "type": "text", "name": "大标题 MY LIFE", "content": "MY LIFE",
+          "x": 88, "y": 730, "width": 840, "height": 190, "rotation": 0, "opacity": 1, "zIndex": 40,
+          "fontFamily": "'Arial Black', 'PingFang SC', sans-serif", "fontSize": 156, "color": "#111111", "align": "left", "fontWeight": "900"
+        },
+        {
+          "type": "sticker", "name": "像素弯月", "stickerId": "pixel_moon",
+          "assetUrl": "/assets/stickers/pixel_moon.png", "format": "png",
+          "x": 930, "y": 740, "width": 176, "height": 176, "rotation": 0, "opacity": 1, "zIndex": 42
+        }
+      ]
+    },
+    {
+      "role": "inner",
+      "label": "内页 02",
+      "background": { "type": "solid", "color": "#FFFEEE", "defaultColor": "#FFFEEE" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "方形大照片", "slotIndex": 0,
+          "x": 100, "y": 100, "width": 1000, "height": 760, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "cornerRadius": 12, "placeholderLabel": "点击添加照片"
+        },
+        {
+          "type": "sticker", "name": "22 柠檬黄圆章", "stickerId": "badge_22_yellow",
+          "assetUrl": "/assets/stickers/badge_22_yellow.svg", "format": "svg",
+          "x": 64, "y": 54, "width": 112, "height": 112, "rotation": -12, "opacity": 1, "zIndex": 25
+        },
+        {
+          "type": "sticker", "name": "follow your 森系标签", "stickerId": "label_follow_green",
+          "assetUrl": "/assets/stickers/label_follow_green.svg", "format": "svg",
+          "x": 100, "y": 900, "width": 280, "height": 204, "rotation": 0, "opacity": 1, "zIndex": 30
+        },
+        {
+          "type": "sticker", "name": "霓虹猫咪", "stickerId": "neon_cat",
+          "assetUrl": "/assets/stickers/neon_cat.png", "format": "png",
+          "x": 910, "y": 940, "width": 170, "height": 119, "rotation": 0, "opacity": 1, "zIndex": 31
+        }
+      ]
+    },
+    {
+      "role": "inner",
+      "label": "内页 03",
+      "background": { "type": "pattern", "color": "#FFFFFF", "patternId": "grid", "defaultColor": "#FFFFFF", "defaultPatternId": "grid" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "左侧竖图", "slotIndex": 0,
+          "x": 80, "y": 110, "width": 500, "height": 980, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "cornerRadius": 10, "placeholderLabel": "照片位 01"
+        },
+        {
+          "type": "photoSlot", "name": "右上照片", "slotIndex": 1,
+          "x": 620, "y": 110, "width": 500, "height": 470, "rotation": 0, "opacity": 1, "zIndex": 11,
+          "cornerRadius": 10, "placeholderLabel": "照片位 02"
+        },
+        {
+          "type": "photoSlot", "name": "右下照片", "slotIndex": 2,
+          "x": 620, "y": 620, "width": 500, "height": 470, "rotation": 0, "opacity": 1, "zIndex": 12,
+          "cornerRadius": 10, "placeholderLabel": "照片位 03"
+        },
+        {
+          "type": "sticker", "name": "01 晴蓝圆章", "stickerId": "badge_01_cyan",
+          "assetUrl": "/assets/stickers/badge_01_cyan.svg", "format": "svg",
+          "x": 1040, "y": 60, "width": 110, "height": 110, "rotation": 8, "opacity": 1, "zIndex": 30
+        }
+      ]
+    },
+    {
+      "role": "inner",
+      "label": "内页 04",
+      "background": { "type": "solid", "color": "#279EFF", "defaultColor": "#279EFF" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "下半幅照片位", "slotIndex": 0,
+          "x": 0, "y": 460, "width": 1200, "height": 740, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "placeholderLabel": "点击添加每日记录照片"
+        },
+        {
+          "type": "sticker", "name": "MY SOLOTRIP 黄签", "stickerId": "label_solotrip_yellow",
+          "assetUrl": "/assets/stickers/label_solotrip_yellow.svg", "format": "svg",
+          "x": 76, "y": 140, "width": 320, "height": 118, "rotation": -2, "opacity": 1, "zIndex": 25
+        },
+        {
+          "type": "sticker", "name": "像素光芒星", "stickerId": "pixel_sunburst",
+          "assetUrl": "/assets/stickers/pixel_sunburst.png", "format": "png",
+          "x": 520, "y": 100, "width": 140, "height": 140, "rotation": 0, "opacity": 1, "zIndex": 26
+        },
+        {
+          "type": "sticker", "name": "霓虹相机", "stickerId": "neon_camera",
+          "assetUrl": "/assets/stickers/neon_camera.png", "format": "png",
+          "x": 930, "y": 130, "width": 165, "height": 165, "rotation": 8, "opacity": 1, "zIndex": 27
+        },
+        {
+          "type": "text", "name": "日签文案", "content": "Have   a   Nice   Day   Today",
+          "x": 80, "y": 376, "width": 1040, "height": 48, "rotation": 0, "opacity": 1, "zIndex": 40,
+          "fontFamily": "'PingFang SC', 'Helvetica Neue', sans-serif", "fontSize": 32, "color": "#111111", "align": "center", "fontWeight": "bold"
+        }
+      ]
+    },
+    {
+      "role": "inner",
+      "label": "内页 05",
+      "background": { "type": "paper", "color": "#F6F1E3", "patternId": "paper", "defaultColor": "#F6F1E3", "defaultPatternId": "paper" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "居右照片位", "slotIndex": 0,
+          "x": 380, "y": 110, "width": 720, "height": 980, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "cornerRadius": 12, "placeholderLabel": "点击添加照片"
+        },
+        {
+          "type": "sticker", "name": "Trip 旅行记忆签", "stickerId": "label_trip_cream",
+          "assetUrl": "/assets/stickers/label_trip_cream.svg", "format": "svg",
+          "x": 76, "y": 130, "width": 250, "height": 250, "rotation": -3, "opacity": 1, "zIndex": 30
+        },
+        {
+          "type": "sticker", "name": "05 薄荷绿圆章", "stickerId": "badge_05_green",
+          "assetUrl": "/assets/stickers/badge_05_green.svg", "format": "svg",
+          "x": 110, "y": 950, "width": 120, "height": 120, "rotation": 0, "opacity": 1, "zIndex": 31
+        },
+        {
+          "type": "sticker", "name": "霓虹小狗", "stickerId": "neon_dog",
+          "assetUrl": "/assets/stickers/neon_dog.png", "format": "png",
+          "x": 120, "y": 640, "width": 170, "height": 170, "rotation": 0, "opacity": 1, "zIndex": 32
+        }
+      ]
+    },
+    {
+      "role": "inner",
+      "label": "内页 06",
+      "background": { "type": "solid", "color": "#FFFEEE", "defaultColor": "#FFFEEE" },
+      "layers": [
+        {
+          "type": "photoSlot", "name": "左上照片位", "slotIndex": 0,
+          "x": 88, "y": 100, "width": 520, "height": 520, "rotation": 0, "opacity": 1, "zIndex": 10,
+          "cornerRadius": 10, "placeholderLabel": "照片位 01"
+        },
+        {
+          "type": "photoSlot", "name": "右下照片位", "slotIndex": 1,
+          "x": 592, "y": 580, "width": 520, "height": 520, "rotation": 0, "opacity": 1, "zIndex": 11,
+          "cornerRadius": 10, "placeholderLabel": "照片位 02"
+        },
+        {
+          "type": "sticker", "name": "落日橙旅行签", "stickerId": "label_travel_orange",
+          "assetUrl": "/assets/stickers/label_travel_orange.svg", "format": "svg",
+          "x": 760, "y": 130, "width": 266, "height": 266, "rotation": 4, "opacity": 1, "zIndex": 30
+        },
+        {
+          "type": "sticker", "name": "像素木槿花", "stickerId": "pixel_flower",
+          "assetUrl": "/assets/stickers/pixel_flower.png", "format": "png",
+          "x": 130, "y": 840, "width": 180, "height": 180, "rotation": -10, "opacity": 1, "zIndex": 31
+        }
+      ]
+    },
+    {
+      "role": "back",
+      "label": "封底",
+      "background": { "type": "solid", "color": "#279EFF", "defaultColor": "#279EFF" },
+      "layers": [
+        {
+          "type": "sticker", "name": "彩色波点装饰", "stickerId": "deco_polka_vivid",
+          "assetUrl": "/assets/stickers/deco_polka_vivid.svg", "format": "svg",
+          "x": 318, "y": 160, "width": 564, "height": 551, "rotation": 0, "opacity": 0.9, "zIndex": 10
+        },
+        {
+          "type": "sticker", "name": "晴空蓝条码签", "stickerId": "label_travel_blue",
+          "assetUrl": "/assets/stickers/label_travel_blue.svg", "format": "svg",
+          "x": 830, "y": 830, "width": 266, "height": 266, "rotation": 0, "opacity": 1, "zIndex": 25
+        },
+        {
+          "type": "sticker", "name": "07 黄圈白底章", "stickerId": "badge_07_ring",
+          "assetUrl": "/assets/stickers/badge_07_ring.svg", "format": "svg",
+          "x": 110, "y": 960, "width": 120, "height": 120, "rotation": 0, "opacity": 1, "zIndex": 26
+        },
+        {
+          "type": "text", "name": "封底署名", "content": "MADE WITH MINI ZINE · THE END.",
+          "x": 110, "y": 820, "width": 700, "height": 64, "rotation": 0, "opacity": 1, "zIndex": 40,
+          "fontFamily": "'Arial Black', 'PingFang SC', sans-serif", "fontSize": 34, "color": "#111111", "align": "left", "fontWeight": "900"
+        }
+      ]
+    }
+  ]
+}
