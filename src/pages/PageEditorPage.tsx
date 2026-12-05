@@ -103,6 +103,8 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
   // Per-session Undo/Redo history for the currently open page
   const [past, setPast] = useState<ZinePage[]>([]);
   const [future, setFuture] = useState<ZinePage[]>([]);
+  const pastRef = useRef<ZinePage[]>([]);
+  const futureRef = useRef<ZinePage[]>([]);
   const pageRef = useRef<ZinePage>(activePage);
   pageRef.current = activePage;
 
@@ -111,6 +113,8 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
 
   // Reset history & selection when switching page
   useEffect(() => {
+    pastRef.current = [];
+    futureRef.current = [];
     setPast([]);
     setFuture([]);
     setSelectedLayerId(null);
@@ -198,7 +202,10 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
         updatedAt: Date.now(),
       };
       if (commitHistory) {
-        setPast((p) => [...p.slice(-39), structuredClone(current)]);
+        const nextPast = [...pastRef.current.slice(-39), structuredClone(current)];
+        pastRef.current = nextPast;
+        futureRef.current = [];
+        setPast(nextPast);
         setFuture([]);
       }
       onPageUpdated(next);
@@ -208,22 +215,32 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
   );
 
   const handleUndo = useCallback(() => {
-    if (past.length === 0) return;
-    const prev = past[past.length - 1];
-    setPast((p) => p.slice(0, -1));
-    setFuture((f) => [structuredClone(pageRef.current), ...f]);
+    const curPast = pastRef.current;
+    if (curPast.length === 0) return;
+    const prev = curPast[curPast.length - 1];
+    const nextPast = curPast.slice(0, -1);
+    const nextFuture = [structuredClone(pageRef.current), ...futureRef.current];
+    pastRef.current = nextPast;
+    futureRef.current = nextFuture;
+    setPast(nextPast);
+    setFuture(nextFuture);
     onPageUpdated(prev);
     scheduleAutosave(prev);
-  }, [past, onPageUpdated, scheduleAutosave]);
+  }, [onPageUpdated, scheduleAutosave]);
 
   const handleRedo = useCallback(() => {
-    if (future.length === 0) return;
-    const next = future[0];
-    setFuture((f) => f.slice(1));
-    setPast((p) => [...p, structuredClone(pageRef.current)]);
+    const curFuture = futureRef.current;
+    if (curFuture.length === 0) return;
+    const next = curFuture[0];
+    const nextFuture = curFuture.slice(1);
+    const nextPast = [...pastRef.current, structuredClone(pageRef.current)];
+    pastRef.current = nextPast;
+    futureRef.current = nextFuture;
+    setFuture(nextFuture);
+    setPast(nextPast);
     onPageUpdated(next);
     scheduleAutosave(next);
-  }, [future, onPageUpdated, scheduleAutosave]);
+  }, [onPageUpdated, scheduleAutosave]);
 
   const selectedLayer = useMemo(
     () => activePage.layers.find((l) => l.id === selectedLayerId) ?? null,
@@ -613,7 +630,7 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
         {/* Left Tool Rail + Panel */}
         <aside
           style={{
-            width: 280,
+            width: 296,
             background: "var(--bg-panel)",
             borderRight: "1px solid var(--border-subtle)",
             display: "flex",
@@ -824,13 +841,16 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
                   ))}
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 8 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
                   {filteredStickers.map((stk) => (
                     <button
                       key={stk.id}
                       type="button"
                       onClick={() => handleAddSticker(stk)}
                       style={{
+                        minWidth: 0,
+                        width: "100%",
+                        overflow: "hidden",
                         padding: 8,
                         borderRadius: "var(--radius-sm)",
                         background: "var(--bg-elevated)",

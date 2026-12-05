@@ -122,7 +122,7 @@ export const ZinePreviewModal: React.FC<ZinePreviewModalProps> = ({
       style={{
         position: "fixed",
         inset: 0,
-        zIndex: 1100,
+        zIndex: 950,
         background: "#080a0d",
         display: "flex",
         flexDirection: "column",

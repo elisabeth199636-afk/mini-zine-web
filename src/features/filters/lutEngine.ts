@@ -238,6 +238,7 @@ class SharedWebGlLutContext {
     const existing = this.lutTextures.get(lut.id);
     if (existing) return existing;
     const gl = this.gl;
+    gl.activeTexture(gl.TEXTURE1);
     const tex = this.createLinearTexture();
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.texImage2D(
@@ -270,11 +271,6 @@ class SharedWebGlLutContext {
     gl.viewport(0, 0, width, height);
     gl.useProgram(this.program);
 
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, this.srcTex);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
-    gl.uniform1i(gl.getUniformLocation(this.program, "u_image"), 0);
-
     gl.uniform1f(gl.getUniformLocation(this.program, "u_mirror"), options.mirror ? 1.0 : 0.0);
     gl.uniform1f(gl.getUniformLocation(this.program, "u_flipY"), options.flipY ? 1.0 : 0.0);
     gl.uniform1f(gl.getUniformLocation(this.program, "u_intensity"), options.intensity ?? 1.0);
@@ -291,6 +287,11 @@ class SharedWebGlLutContext {
     } else {
       gl.uniform1f(gl.getUniformLocation(this.program, "u_hasLut"), 0.0);
     }
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, this.srcTex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+    gl.uniform1i(gl.getUniformLocation(this.program, "u_image"), 0);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
