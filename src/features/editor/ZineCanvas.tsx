@@ -310,10 +310,10 @@ const PhotoSlotNode: React.FC<{
           />
           <KonvaText
             x={0}
-            y={layer.height / 2 - 14}
+            y={layer.height / 2 - 18}
             width={layer.width}
-            text={layer.placeholderLabel || "+ 点击添加照片"}
-            fontSize={22}
+            text={`+ ${layer.placeholderLabel || "点击添加照片"}`}
+            fontSize={28}
             fontStyle="bold"
             fill="#475569"
             align="center"

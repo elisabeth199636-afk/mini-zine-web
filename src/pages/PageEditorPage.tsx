@@ -50,6 +50,7 @@ import { generateId, isSupportedImageFile } from "../features/zine/photoAssets";
 import { renderPageThumbnailDataUrl } from "../features/export/pageRenderer";
 import { savePageAndTouchZine } from "../storage/db";
 import { ZineCanvas } from "../features/editor/ZineCanvas";
+import { Modal } from "../components/Modal";
 
 type LeftToolTab = "photo" | "filter" | "sticker" | "background" | "text";
 
@@ -99,6 +100,7 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
   const [autoFit, setAutoFit] = useState<boolean>(true);
   const [saveState, setSaveState] = useState<"saved" | "saving" | "error">("saved");
   const [explicitSaving, setExplicitSaving] = useState<boolean>(false);
+  const [emptySlotPromptId, setEmptySlotPromptId] = useState<string | null>(null);
 
   // Per-session Undo/Redo history for the currently open page
   const [past, setPast] = useState<ZinePage[]>([]);
@@ -604,6 +606,13 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <button
+            className="btn btn-secondary btn-sm"
+            onClick={() => onOpenCameraForSlot(activePage.id, targetPhotoSlot?.id)}
+            title="快速打开相机拍照"
+          >
+            <Camera size={14} /> 拍照
+          </button>
           <button
             className="btn btn-secondary btn-sm"
             onClick={() => flushBeforeNavigate(() => onOpenPreview(activePage.index))}
@@ -1196,6 +1205,7 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
               onEmptySlotClick={(slotId) => {
                 setSelectedLayerId(slotId);
                 setToolTab("photo");
+                setEmptySlotPromptId(slotId);
               }}
             />
           </div>
@@ -1209,27 +1219,27 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
               background: "var(--bg-panel)",
               display: "flex",
               alignItems: "center",
-              justifyContent: "center",
-              gap: 6,
               overflowX: "auto",
             }}
           >
-            {pages.map((p) => {
-              const active = p.id === activePage.id;
-              return (
-                <button
-                  key={p.id}
-                  type="button"
-                  onClick={() => {
-                    if (!active) flushBeforeNavigate(() => onSwitchPage(p.id));
-                  }}
-                  className={`btn btn-sm ${active ? "btn-primary" : ""}`}
-                  style={{ height: 28, fontSize: 11 }}
-                >
-                  P{p.index + 1} {p.label}
-                </button>
-              );
-            })}
+            <div style={{ display: "flex", alignItems: "center", gap: 6, margin: "0 auto" }}>
+              {pages.map((p) => {
+                const active = p.id === activePage.id;
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onClick={() => {
+                      if (!active) flushBeforeNavigate(() => onSwitchPage(p.id));
+                    }}
+                    className={`btn btn-sm ${active ? "btn-primary" : ""}`}
+                    style={{ height: 28, fontSize: 11, flexShrink: 0 }}
+                  >
+                    P{p.index + 1} {p.label}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </main>
 
@@ -1632,6 +1642,85 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
           </div>
         </aside>
       </div>
+
+      {/* Quick photo chooser when clicking an empty photo slot directly on the canvas */}
+      <Modal
+        open={Boolean(emptySlotPromptId)}
+        onClose={() => setEmptySlotPromptId(null)}
+        title="添加照片到此容器"
+        maxWidth={440}
+      >
+        <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              style={{ height: 44 }}
+              onClick={() => {
+                const sid = emptySlotPromptId ?? undefined;
+                setEmptySlotPromptId(null);
+                onOpenCameraForSlot(activePage.id, sid);
+              }}
+            >
+              <Camera size={16} /> 相机拍照
+            </button>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              style={{ height: 44 }}
+              onClick={() => {
+                setEmptySlotPromptId(null);
+                fileInputRef.current?.click();
+              }}
+            >
+              <Upload size={16} /> 本地导入照片
+            </button>
+          </div>
+
+          {zineAssets.length > 0 && (
+            <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                或从本工程照片池快速选用：
+              </div>
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(4, 1fr)",
+                  gap: 8,
+                  maxHeight: 190,
+                  overflowY: "auto",
+                }}
+              >
+                {zineAssets.map((ast) => (
+                  <button
+                    key={ast.id}
+                    type="button"
+                    onClick={() => {
+                      const sid = emptySlotPromptId ?? undefined;
+                      setEmptySlotPromptId(null);
+                      assignAssetToSlot(ast.id, "original", sid);
+                    }}
+                    style={{
+                      aspectRatio: "1",
+                      borderRadius: 6,
+                      overflow: "hidden",
+                      border: "1px solid var(--border-subtle)",
+                      background: "var(--bg-input)",
+                      padding: 0,
+                    }}
+                  >
+                    <img
+                      src={ast.thumbnailDataUrl}
+                      alt="工程照片"
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </Modal>
     </div>
   );
 };
