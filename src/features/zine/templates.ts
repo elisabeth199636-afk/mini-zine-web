@@ -38,6 +38,7 @@ export async function loadTemplateForAspect(
 export async function instantiateZineFromTemplate(params: {
   aspectRatio: AspectRatio;
   name: string;
+  defaultBgColor?: string;
 }): Promise<{ zine: Zine; pages: ZinePage[] }> {
   const tpl = await loadTemplateForAspect(params.aspectRatio);
   const now = Date.now();
@@ -49,13 +50,19 @@ export async function instantiateZineFromTemplate(params: {
       id: generateId("lyr"),
     })) as ZineLayer[];
 
+    const bgColor = params.defaultBgColor || pSpec.background.color;
+
     return {
       id: pageId,
       zineId,
       index,
       role: pSpec.role,
       label: pSpec.label,
-      background: { ...pSpec.background },
+      background: {
+        ...pSpec.background,
+        color: bgColor,
+        defaultColor: bgColor,
+      },
       layers,
       status: "blank",
       updatedAt: now,

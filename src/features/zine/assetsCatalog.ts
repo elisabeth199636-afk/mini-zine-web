@@ -529,6 +529,14 @@ export const FILTERS_CATALOG: FilterMeta[] = [
   },
 ];
 
+export const MASTERGO_BG_SWATCHES: { id: string; label: string; color: string }[] = [
+  { id: "mg_bg_1", label: "排版底色 1", color: "#29AEFF" },
+  { id: "mg_bg_2", label: "排版底色 2", color: "#FFF039" },
+  { id: "mg_bg_3", label: "排版底色 3", color: "#FF52A1" },
+  { id: "mg_bg_4", label: "排版底色 4", color: "#D79FFF" },
+  { id: "mg_bg_5", label: "排版底色 5", color: "#B4F22B" },
+];
+
 export const BACKGROUND_COLORS: string[] = [
   "#29AEFF",
   "#FFF039",

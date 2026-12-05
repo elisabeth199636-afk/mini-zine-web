@@ -131,7 +131,11 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleCreateZine = async (params: { aspectRatio: AspectRatio; name: string }) => {
+  const handleCreateZine = async (params: {
+    aspectRatio: AspectRatio;
+    name: string;
+    defaultBgColor?: string;
+  }) => {
     const { zine, pages } = await instantiateZineFromTemplate(params);
     await createZineInDb(zine, pages);
     setZines((prev) => [zine, ...prev]);
@@ -143,6 +147,47 @@ export const App: React.FC = () => {
     setView("overview");
     notify("success", `已创建「${zine.name}」`);
   };
+
+  const handleApplyBackgroundToAllPages = useCallback(
+    async (color: string) => {
+      if (!activeZine) return;
+      const currentPages = zinePagesMap[activeZine.id] ?? [];
+      if (currentPages.length === 0) return;
+      const now = Date.now();
+      const updatedPages: ZinePage[] = [];
+      for (const p of currentPages) {
+        const nextPage: ZinePage = {
+          ...p,
+          background: {
+            ...p.background,
+            type: "solid",
+            color,
+            patternId: undefined,
+          },
+          updatedAt: now,
+        };
+        try {
+          nextPage.thumbnailDataUrl = await renderPageThumbnailDataUrl(
+            nextPage,
+            activeZine.aspectRatio
+          );
+        } catch {
+          // Non-fatal
+        }
+        updatedPages.push(nextPage);
+      }
+      const updatedZine: Zine = { ...activeZine, updatedAt: now };
+      await saveMultiplePagesAndZine(updatedPages, updatedZine);
+      setZinePagesMap((prev) => ({ ...prev, [activeZine.id]: updatedPages }));
+      setZines((prev) =>
+        prev
+          .map((z) => (z.id === updatedZine.id ? updatedZine : z))
+          .sort((a, b) => b.updatedAt - a.updatedAt)
+      );
+      notify("success", `已将底色 ${color} 应用至整本 ${updatedPages.length} 页`);
+    },
+    [activeZine, zinePagesMap, notify]
+  );
 
   const handleRenameZine = async (zineId: string, newName: string) => {
     const target = zines.find((z) => z.id === zineId);
@@ -474,6 +519,7 @@ export const App: React.FC = () => {
           assets={activeAssets}
           onSwitchPage={(pid) => setActivePageId(pid)}
           onPageUpdated={handleEditorPageUpdated}
+          onApplyBackgroundToAllPages={handleApplyBackgroundToAllPages}
           onImportFiles={handleImportFilesForActiveZine}
           onOpenCameraForSlot={(pageId, slotId) =>
             setCameraSession({

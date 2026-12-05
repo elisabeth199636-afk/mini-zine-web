@@ -2,14 +2,24 @@ import React, { useState } from "react";
 import { X, Check, Lock } from "lucide-react";
 import { ASPECT_SPECS } from "../types/zine";
 import type { AspectRatio } from "../types/zine";
+import { MASTERGO_BG_SWATCHES } from "../features/zine/assetsCatalog";
 
 interface CreateZineModalProps {
   defaultName: string;
   onClose: () => void;
-  onCreate: (params: { aspectRatio: AspectRatio; name: string }) => Promise<void>;
+  onCreate: (params: {
+    aspectRatio: AspectRatio;
+    name: string;
+    defaultBgColor?: string;
+  }) => Promise<void>;
 }
 
 const ASPECT_ORDER: AspectRatio[] = ["3:4", "1:1", "4:3"];
+const ASPECT_DEFAULT_BG: Record<AspectRatio, string> = {
+  "3:4": "#29AEFF",
+  "4:3": "#FFF039",
+  "1:1": "#FF52A1",
+};
 
 export const CreateZineModal: React.FC<CreateZineModalProps> = ({
   defaultName,
@@ -17,9 +27,18 @@ export const CreateZineModal: React.FC<CreateZineModalProps> = ({
   onCreate,
 }) => {
   const [selectedRatio, setSelectedRatio] = useState<AspectRatio>("3:4");
+  const [selectedBgColor, setSelectedBgColor] = useState<string>("#29AEFF");
+  const [userPickedBg, setUserPickedBg] = useState<boolean>(false);
   const [name, setName] = useState(defaultName);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  const handleSelectRatio = (ratio: AspectRatio) => {
+    setSelectedRatio(ratio);
+    if (!userPickedBg) {
+      setSelectedBgColor(ASPECT_DEFAULT_BG[ratio]);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,6 +49,7 @@ export const CreateZineModal: React.FC<CreateZineModalProps> = ({
       await onCreate({
         aspectRatio: selectedRatio,
         name: name.trim() || defaultName,
+        defaultBgColor: selectedBgColor,
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "创建画册失败，请重试");
@@ -74,7 +94,7 @@ export const CreateZineModal: React.FC<CreateZineModalProps> = ({
                   <button
                     key={ratio}
                     type="button"
-                    onClick={() => setSelectedRatio(ratio)}
+                    onClick={() => handleSelectRatio(ratio)}
                     style={{
                       textAlign: "left",
                       padding: 16,
@@ -128,14 +148,14 @@ export const CreateZineModal: React.FC<CreateZineModalProps> = ({
                           width: boxW * 0.65,
                           height: boxH * 0.65,
                           borderRadius: 3,
-                          background: "#279EFF",
+                          background: active ? selectedBgColor : ASPECT_DEFAULT_BG[ratio],
                           border: "2px solid #fff",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
                           fontSize: 9,
                           fontWeight: 700,
-                          color: "#fff",
+                          color: "#111827",
                         }}
                       >
                         封面
@@ -183,6 +203,45 @@ export const CreateZineModal: React.FC<CreateZineModalProps> = ({
                   </button>
                 );
               })}
+            </div>
+
+            {/* MasterGo 5 background colors */}
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <label style={{ fontSize: 12, color: "var(--text-secondary)" }}>
+                默认排版底色（创建后单页编辑器内也可逐页自由更换）
+              </label>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 8 }}>
+                {MASTERGO_BG_SWATCHES.map((sw) => {
+                  const active = selectedBgColor.toUpperCase() === sw.color.toUpperCase();
+                  return (
+                    <button
+                      key={sw.id}
+                      type="button"
+                      onClick={() => {
+                        setSelectedBgColor(sw.color);
+                        setUserPickedBg(true);
+                      }}
+                      style={{
+                        padding: "8px 10px",
+                        borderRadius: "var(--radius-sm)",
+                        background: sw.color,
+                        border: active ? "2.5px solid #ffffff" : "1.5px solid rgba(0,0,0,0.2)",
+                        boxShadow: active ? "0 0 0 2px var(--accent)" : "none",
+                        color: "#111827",
+                        textAlign: "left",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 2,
+                      }}
+                    >
+                      <span style={{ fontSize: 11, fontWeight: 700 }}>{sw.label}</span>
+                      <span style={{ fontSize: 10, opacity: 0.78, fontFamily: "monospace" }}>
+                        {sw.color}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>

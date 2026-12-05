@@ -43,6 +43,7 @@ import {
   BACKGROUND_PRESETS,
   FILTERS_CATALOG,
   FONT_OPTIONS,
+  MASTERGO_BG_SWATCHES,
   STICKERS_CATALOG,
   STICKER_CATEGORIES,
 } from "../features/zine/assetsCatalog";
@@ -61,6 +62,7 @@ interface PageEditorPageProps {
   assets: AssetRecord[];
   onSwitchPage: (pageId: string) => void;
   onPageUpdated: (page: ZinePage, zineUpdatedAt?: number) => void;
+  onApplyBackgroundToAllPages?: (color: string) => Promise<void>;
   onImportFiles: (files: File[]) => Promise<AssetRecord[]>;
   onOpenCameraForSlot: (pageId: string, slotId?: string) => void;
   onOpenPreview: (pageIndex: number) => void;
@@ -76,6 +78,7 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
   assets,
   onSwitchPage,
   onPageUpdated,
+  onApplyBackgroundToAllPages,
   onImportFiles,
   onOpenCameraForSlot,
   onOpenPreview,
@@ -913,7 +916,64 @@ export const PageEditorPage: React.FC<PageEditorPageProps> = ({
             {toolTab === "background" && (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)" }}>
-                  页面纯色背景
+                  排版背景色（MasterGo 5色）
+                </div>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  {MASTERGO_BG_SWATCHES.map((sw) => {
+                    const active =
+                      activePage.background.type === "solid" &&
+                      activePage.background.color.toUpperCase() === sw.color.toUpperCase();
+                    return (
+                      <button
+                        key={sw.id}
+                        type="button"
+                        onClick={() =>
+                          applyPageChange((cur) => ({
+                            ...cur,
+                            background: {
+                              ...cur.background,
+                              type: "solid",
+                              color: sw.color,
+                              patternId: undefined,
+                            },
+                          }))
+                        }
+                        style={{
+                          width: "100%",
+                          padding: "8px 10px",
+                          borderRadius: "var(--radius-sm)",
+                          background: sw.color,
+                          border: active
+                            ? "2px solid #ffffff"
+                            : "1px solid rgba(0,0,0,0.18)",
+                          boxShadow: active ? "0 0 0 2px var(--accent)" : "none",
+                          color: "#111827",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                        }}
+                      >
+                        <span style={{ fontSize: 12, fontWeight: 700 }}>{sw.label}</span>
+                        <span style={{ fontSize: 11, fontFamily: "monospace", opacity: 0.85 }}>
+                          {sw.color}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {onApplyBackgroundToAllPages && (
+                  <button
+                    type="button"
+                    className="btn btn-secondary btn-sm"
+                    onClick={() => onApplyBackgroundToAllPages(activePage.background.color)}
+                  >
+                    将当前底色应用到整本 {pages.length} 页
+                  </button>
+                )}
+
+                <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text-secondary)", marginTop: 2 }}>
+                  更多纯色背景
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 8 }}>
                   {BACKGROUND_COLORS.map((hex) => (
