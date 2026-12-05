@@ -458,25 +458,53 @@ export const FILTERS_CATALOG: FilterMeta[] = [
 ];
 
 export const BACKGROUND_COLORS: string[] = [
-  "#279EFF",
+  "#29AEFF",
+  "#FFF039",
+  "#FF52A1",
+  "#D79FFF",
+  "#B4F22B",
   "#FFFEEE",
   "#FFFFFF",
   "#14161A",
-  "#E1ADFF",
-  "#FFF039",
-  "#A3ED96",
-  "#FF5C74",
   "#FC8F24",
   "#156047",
 ];
 
 export const BACKGROUND_PRESETS: BackgroundPreset[] = [
   {
-    id: "solid_zine_blue",
-    name: "Zine 晴蓝",
+    id: "solid_mg_blue",
+    name: "Zine 晴蓝 (3:4)",
     type: "solid",
-    color: "#279EFF",
-    previewCss: "#279EFF",
+    color: "#29AEFF",
+    previewCss: "#29AEFF",
+  },
+  {
+    id: "solid_mg_yellow",
+    name: "明黄 (4:3)",
+    type: "solid",
+    color: "#FFF039",
+    previewCss: "#FFF039",
+  },
+  {
+    id: "solid_mg_pink",
+    name: "玫粉 (1:1)",
+    type: "solid",
+    color: "#FF52A1",
+    previewCss: "#FF52A1",
+  },
+  {
+    id: "solid_mg_purple",
+    name: "香芋紫",
+    type: "solid",
+    color: "#D79FFF",
+    previewCss: "#D79FFF",
+  },
+  {
+    id: "solid_mg_lime",
+    name: "荧光绿",
+    type: "solid",
+    color: "#B4F22B",
+    previewCss: "#B4F22B",
   },
   {
     id: "solid_cream",
@@ -484,20 +512,6 @@ export const BACKGROUND_PRESETS: BackgroundPreset[] = [
     type: "solid",
     color: "#FFFEEE",
     previewCss: "#FFFEEE",
-  },
-  {
-    id: "solid_pure_white",
-    name: "纯白纸面",
-    type: "solid",
-    color: "#FFFFFF",
-    previewCss: "#FFFFFF",
-  },
-  {
-    id: "solid_ink",
-    name: "深墨黑",
-    type: "solid",
-    color: "#14161A",
-    previewCss: "#14161A",
   },
   {
     id: "paper_grain",
@@ -513,7 +527,7 @@ export const BACKGROUND_PRESETS: BackgroundPreset[] = [
     type: "pattern",
     color: "#FFFEEE",
     patternId: "dots",
-    previewCss: "radial-gradient(#279EFF 2px, #FFFEEE 2px)",
+    previewCss: "radial-gradient(#29AEFF 2px, #FFFEEE 2px)",
   },
   {
     id: "pattern_grid",
@@ -522,14 +536,6 @@ export const BACKGROUND_PRESETS: BackgroundPreset[] = [
     color: "#FFFFFF",
     patternId: "grid",
     previewCss: "linear-gradient(to right, #e5e7eb 1px, transparent 1px), linear-gradient(to bottom, #e5e7eb 1px, transparent 1px)",
-  },
-  {
-    id: "pattern_blue_dots",
-    name: "晴蓝波点底",
-    type: "pattern",
-    color: "#279EFF",
-    patternId: "dots_light",
-    previewCss: "radial-gradient(rgba(255,255,255,0.45) 2px, #279EFF 2px)",
   },
 ];
 
