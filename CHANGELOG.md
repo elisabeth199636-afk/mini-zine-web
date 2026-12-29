@@ -2,6 +2,10 @@
 
 All notable changes to **Mini Zine (`mini-zine-web`)** are documented in this file.
 
+## Unreleased
+
+- The public PC entry forwards phones to Mobile Web. The desktop override URL and Settings link support manual switching without a redirect loop. The repositories and browser storage remain independent.
+
 ## [0.4.1] - 2026-12-29
 
 ### Added

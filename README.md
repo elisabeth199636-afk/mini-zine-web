@@ -4,6 +4,10 @@
 
 > 详细产品需求见 [PRD.md](./PRD.md)，变更记录见 [CHANGELOG.md](./CHANGELOG.md)。
 
+## 版本访问
+
+打开 [Mini Zine 原分享链接](https://elisabeth199636-afk.github.io/mini-zine-web/)时，手机自动打开[移动版](https://elisabeth199636-afk.github.io/mini-zine-mobile-web/)，电脑继续使用 PC 版。「设置与说明」里可以手动打开另一版本。手机可直接打开 [PC 版专用链接](https://elisabeth199636-afk.github.io/mini-zine-web/?view=desktop)，刷新该链接也会留在 PC 版。两端画册和贴纸偏好仍各自保存在浏览器中。
+
 ## 核心特性（V0.4.1）
 
 - **模板面板内嵌「模板配色」与缩略图实时适配**：左侧「模板」面板在独立滚动的模板列表下方固定展示「模板配色」区域（10 色预设色板 + 自定义取色器 + 恢复默认），切换配色实时更新画布与当前选中模板缩略图，且不影响已有照片、裁切、贴纸与文字，支持撤销/重做。

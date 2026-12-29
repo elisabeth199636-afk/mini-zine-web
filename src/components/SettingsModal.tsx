@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { X, HardDrive, ShieldCheck, AlertTriangle, Info } from "lucide-react";
 import { estimateStorageUsage } from "../storage/db";
 import { BACKGROUND_TEXTURES, STICKERS_CATALOG } from "../features/zine/assetsCatalog";
+import { MOBILE_SITE_URL } from "../versionNavigation";
 
 interface SettingsModalProps {
   zineCount: number;
@@ -145,6 +146,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ zineCount, onClose
         </div>
 
         <div className="modal-footer">
+          <a className="btn btn-secondary" href={MOBILE_SITE_URL}>打开移动版</a>
           <button className="btn btn-primary" onClick={onClose}>
             我知道了
           </button>
